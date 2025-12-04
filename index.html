@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEIOU AI Labs | Home</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --font-main: "Inter", sans-serif;
+            --glow: 0 0 20px rgba(124, 58, 237, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08) 0%, transparent 25%);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+            border: 1px solid transparent;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+        }
+
+        /* --- GLASS CARD STYLE --- */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(5, 5, 5, 0.8);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+        
+        .demo-link {
+            color: #a855f7 !important;
+            font-weight: 600;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 100px 0 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-text p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        /* CHAT UI MOCKUP */
+        .chat-interface {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: var(--glow);
+            max-width: 450px;
+            margin-left: auto;
+        }
+
+        .chat-header {
+            font-size: 0.85rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chat-bubble {
+            padding: 15px 20px;
+            border-radius: 18px;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            max-width: 90%;
+        }
+
+        .bubble-user {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-bottom-right-radius: 4px;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bubble-ai {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.2));
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: #e9d5ff;
+            border-bottom-left-radius: 4px;
+            margin-right: auto;
+        }
+
+        .chat-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+            opacity: 0.7;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        section > p, .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* --- GRID LAYOUTS --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card h3, .benefit-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .feature-card p, .benefit-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- STEPS SECTION --- */
+        .steps-container {
+            counter-reset: step-counter;
+            display: grid;
+            gap: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 20px 30px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+        
+        .step-item:hover {
+            background: rgba(255,255,255,0.06);
+        }
+
+        .step-item::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #a855f7;
+            background: rgba(168, 85, 247, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        /* --- TECH SECTION --- */
+        #tech .glass-card {
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            background: linear-gradient(180deg, rgba(5,5,5,0) 0%, rgba(99, 102, 241, 0.05) 100%);
+        }
+
+        /* --- CONTACT CARDS (New) --- */
+        .contact-card {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            color: white;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 20px;
+            stroke: white;
+            transition: stroke 0.3s ease;
+        }
+
+        .contact-card:hover .contact-icon {
+            stroke: #a855f7;
+        }
+
+        .contact-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: 50px;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 40px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .chat-interface {
+                margin: 0 auto;
+            }
+            
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">
+                <img src="./assets/Artboard 1.png" alt="AEIOU AI Labs Logo" style="height:60px; vertical-align: middle;">
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how">How it works</a>
+                <a href="#tech">Tech</a>
+                <a href="#contact" class="demo-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>
+                    Every student learns differently.<br>
+                    <span class="gradient-text">Now every lesson does too.</span>
+                </h1>
+                <p>
+                    A personalised AI tutor that adapts to each student’s pace,
+                    interests and curiosity — built for schools and trusted by teachers.
+                </p>
+                <a href="demo.aeiouailabs.com" target="_blank" class="btn btn-primary">
+                    Launch Demo
+                </a>
+            </div>
+
+            <div class="chat-interface">
+                <div class="chat-header">AI Response Example</div>
+                
+                <div class="chat-bubble bubble-user">
+                    <span class="chat-label">Student</span>
+                    Explain photosynthesis in simple words.
+                </div>
+
+                <div class="chat-bubble bubble-ai">
+                    <span class="chat-label">AI</span>
+                    Plants use sunlight to make food — think of leaves as tiny kitchens turning light into energy.
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="container">
+        <section id="features">
+            <div class="section-header">
+                <h2>What it does — at a glance</h2>
+                <p>Everything a school needs to personalise learning.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="glass-card feature-card">
+                    <h3>Adaptive Engine</h3>
+                    <p>Dynamically adjusts pace & style.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>Interest-based Learning</h3>
+                    <p>Makes concepts relatable.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>Teacher Dashboard</h3>
+                    <p>Insights & weak areas.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>Curriculum Aligned</h3>
+                    <p>CBSE, ICSE & more.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>AI Question Bank</h3>
+                    <p>Custom quizzes instantly.</p>
+                </div>
+                <div class="glass-card feature-card">
+                    <h3>Multilingual</h3>
+                    <p>Works in preferred language.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="container">
+        <section>
+            <div class="section-header">
+                <h2>Benefits for everyone</h2>
+            </div>
+            <div class="grid-3">
+                <div class="glass-card benefit-card">
+                    <h3 class="gradient-text">Students</h3>
+                    <p>Faster learning, more clarity.</p>
+                </div>
+                <div class="glass-card benefit-card">
+                    <h3 class="gradient-text">Teachers</h3>
+                    <p>Instant reports & support.</p>
+                </div>
+                <div class="glass-card benefit-card">
+                    <h3 class="gradient-text">Schools</h3>
+                    <p>Better outcomes & engagement.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="container">
+        <section id="how">
+            <div class="section-header">
+                <h2>How it works</h2>
+            </div>
+            <div class="steps-container">
+                <div class="step-item">Set up classes & subjects.</div>
+                <div class="step-item">Students answer a short interest-based survey.</div>
+                <div class="step-item">They ask questions — AI adapts & teaches.</div>
+                <div class="step-item">The AI improves with every session.</div>
+                <div class="step-item">Teachers receive summaries & insights.</div>
+            </div>
+        </section>
+    </div>
+
+    <div class="container">
+        <section id="tech">
+            <div class="glass-card">
+                <h2>Tech behind the model</h2>
+                <p style="margin-top: 15px;">
+                    Built on open-source LLMs like Gemini, tuned with school data, fully
+                    encrypted and safe for classrooms.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <div class="container">
+        <section id="contact">
+            <div class="section-header">
+                <h2>Get in touch</h2>
+                <p>Choose your preferred way to contact us.</p>
+            </div>
+            <div class="grid-3">
+                
+                <a href="https://wa.me/8880006560" target="_blank" class="glass-card contact-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="contact-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    <h3>WhatsApp</h3>
+                    <p>Chat instantly</p>
+                </a>
+
+                <a href="tel:+918880006560" class="glass-card contact-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="contact-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                    <h3>Call Us</h3>
+                    <p>Speak to an expert</p>
+                </a>
+
+                <a href="mailto:admin@aeiouailabs.com" class="glass-card contact-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="contact-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <h3>Email</h3>
+                    <p>Request via email</p>
+                </a>
+
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            © AEIOU AI Labs — Personalized Learning AI
+        </div>
+    </footer>
+
+</body>
+</html>
